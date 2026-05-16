@@ -1,0 +1,8 @@
+table {
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+img {
+  border-radius: 5px;
+  margin-right: 5px;
+}

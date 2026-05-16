@@ -1,0 +1,106 @@
+<div class="position-relative text-white text-center">
+
+  <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+       class="w-100"
+       style="height: 450px; object-fit: cover; filter: brightness(60%);"
+       alt="Menu Image">
+
+  <div class="position-absolute top-50 start-50 translate-middle">
+    <h1 class="display-3 fw-bold">IT რესტორანი</h1>
+    <p class="lead">აირჩიე შენი საყვარელი კერძი</p>
+  </div>
+
+</div>
+
+<div class="container py-5">
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title mb-3">ფილტრები</h5>
+      <div class="row g-3">
+
+        <div class="col-md-3">
+          <label class="form-label">კატეგორია</label>
+          <select class="form-select" [(ngModel)]="selectedCategory" (change)="applyFilters()">
+            <option [ngValue]="null">ყველა</option>
+            <option *ngFor="let cat of categories" [ngValue]="cat.id">{{ cat.name }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">მაქსიმალური ფასი: {{ maxPrice }} ₾</label>
+          <input type="range" class="form-range" min="0" max="100"
+                 [(ngModel)]="maxPrice" (input)="applyFilters()">
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label">სიმწვავე</label>
+          <select class="form-select" [(ngModel)]="selectedSpiciness" (change)="applyFilters()">
+            <option [ngValue]="null">ყველა</option>
+            <option [ngValue]="0">არაცხარე</option>
+            <option [ngValue]="1">🌶️</option>
+            <option [ngValue]="2">🌶️🌶️</option>
+            <option [ngValue]="3">🌶️🌶️🌶️</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label d-block">ვეგეტარიანული</label>
+          <input class="form-check-input" type="checkbox"
+                 [(ngModel)]="vegetarianOnly" (change)="applyFilters()">
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label d-block">თხილიანი</label>
+          <input class="form-check-input" type="checkbox"
+                 [(ngModel)]="nutsOnly" (change)="applyFilters()">
+        </div>
+
+      </div>
+
+      <button class="btn btn-secondary btn-sm mt-3"
+              (click)="resetFilters()">ფილტრების გასუფთავება</button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-3 col-sm-6" *ngFor="let p of filteredProducts">
+      <div class="card h-100 shadow-sm border-0">
+
+        <div class="position-relative">
+          <img [src]="p.image"
+               class="card-img-top"
+               style="height:250px;object-fit:cover"
+               alt="{{ p.name }}"/>
+
+          <span class="badge bg-success position-absolute top-0 end-0 m-3">
+            {{ p.price }} ₾
+          </span>
+
+          <span *ngIf="p.vegeterian"
+                class="badge bg-success position-absolute top-0 start-0 m-3">🌱</span>
+
+          <span *ngIf="p.nuts"
+                class="badge bg-warning position-absolute bottom-0 start-0 m-3">🥜</span>
+        </div>
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold mb-2">{{ p.name }}</h5>
+
+          <div class="mb-2">
+            <span *ngFor="let i of [].constructor(p.spiciness)">🌶️</span>
+          </div>
+
+          <button class="btn btn-primary w-100 mt-auto"
+                  (click)="addToBasketWithAlert(p)">კალათაში დამატება</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!filteredProducts.length" class="text-center py-5">
+    <h4 class="text-muted">პროდუქტები არ მოიძებნა</h4>
+  </div>
+
+</div>
